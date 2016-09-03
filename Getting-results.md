@@ -70,7 +70,7 @@ var val = result[0].AsEnum<Status>();
 `.AsObjectCollation<T>()` allows to bind the result to an object by parsing a sequence of key-value pairs, and bind it to the object properties. Only properties with integral types, `String`, `DateTime`, enums and their `Nullable<>` counterparts are supported.
 
 For example `member1 value1 member2 value2` will be bound as `{ member1 = "value1", member2 = "value2" }`. By default, it will ignore missing properties and property type mismatches, but these are configurable through two optional parameters named `ignoreMissingMembers`and `ignoreTypeMismatchMembers` respectively.
- ```cs
+```cs
 var result = channel.Execute("hgetall @customer",
                               new { customer = "customer:" + customerId });
 var obj = results[1].AsObjectCollation<Customer>();
@@ -78,3 +78,8 @@ var obj = results[1].AsObjectCollation<Customer>();
 
 #### Dictionaries
  * `.AsDictionaryCollation<TKey, TValue>()` allows to bind the result to an object by parsing a sequence of key-value pairs as `KeyValuePair<>`.
+```cs
+var result = channel.Execute("hgetall @customer",
+                              new { customer = "customer:" + customerId });
+var obj = results[1].AsDictionaryCollation<String, String>();
+```
