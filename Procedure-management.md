@@ -11,6 +11,7 @@ options
      proc Sum(a, b)
        return a + b
      endproc"));
+var client = new RedisClient(new IPEndPoint(IPAddress.Loopback, 6379), options);
  ```
 
 ### Bulk loading
@@ -18,6 +19,7 @@ options
 var options = new RedisClientOptions();
 using ( var reader = new StreamReader(filePath))
     options.Procedures.Load(reader);
+var client = new RedisClient(new IPEndPoint(IPAddress.Loopback, 6379), options);
  ```
 
 ### Loading from embedded resources
@@ -25,4 +27,5 @@ It is possible to pass an assembly and load all the embedded resources with a pa
 ```cs
 var options = new RedisClientOptions();
 options.Procedures.LoadFromAssembly(Assembly.GetExecutingAssembly(), ".rcproc");
+var client = new RedisClient(new IPEndPoint(IPAddress.Loopback, 6379), options);
 ```
