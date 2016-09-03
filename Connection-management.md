@@ -4,7 +4,7 @@
 
  * `IRedisChannel` interface is used to execute commands. Channels are short lived, cheap to create, non-thread safe objects that represent virtual connections to Redis. Channels provide seamless access to commander and subscriber connections, analyze commands and decide how to route them through the three connection pools (multiplexed, exclusive and subscription).
 
-### Individual connection management
+### Per connection management
 
 Connections run initialization routines automatically right after connecting (or reconnecting).
  * Commander connections: Check for the existence of the required [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) and deploy the ones that do not exist.
