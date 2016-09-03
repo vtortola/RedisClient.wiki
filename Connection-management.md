@@ -4,6 +4,24 @@
 
  * `IRedisChannel` interface is used to execute commands. Channels are short lived, cheap to create, non-thread safe objects that represent virtual connections to Redis. Channels provide seamless access to commander and subscriber connections, analyze commands and decide how to route them through the three connection pools (multiplexed, exclusive and subscription).
 
+### Individual connection management
+
+Connections run initialization routines automatically right after connecting (or reconnecting). They automatically reconnect in case of disconnection:
+ * Commander connections: Check for the existence of the required [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) and deploy the ones that do not exist.
+ * Subscriber connections: Reestablish all the subscriptions of the channels that were operating through that connection if any.
+
+`RedisClient` has a constructor overload the accepts a collection of `IPEndPoint` rather than a single one. Connections start by using the first one and in case of `SocketException` the choose the next endpoint in rota basis.
+
+```cs
+var endpoints = new [] 
+{
+    new IPEndPoint(IPAddress.Parse("10.0.0.1"), 6379), 
+    new IPEndPoint(IPAddress.Parse("10.0.0.2"), 6379);
+}
+_client = new RedisClient(endpoints))
+await _client.ConnectAsync(CancellationToken.None).ConfigureAwait(false);
+``` 
+
 ### Connection pools
 
 The client uses three connection pools:
