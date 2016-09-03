@@ -65,7 +65,7 @@ It is another pool of TCP connections that are shared across all channels like t
 [Read more about subscribing to topics](//github.com/vtortola/RedisClient/wiki/Subscribing).
 
 ### Command routing
-Depending on the structure of your command, statements can be routed to different connections seamlessly. **RedisClient** will return a command execution result when all commands have been executed in their respective connections.
+Depending on the structure of your command, statements can be routed to different connections seamlessly. A channel will route each statement to the appropriate connection and return a command execution result when all commands have been executed in their respective connections, so you always get a complete result.
 
 **Note:** for the sake of the examples, parameter binding is not being used, but performance wise is very unrecomended to use it this way. [Read more about parameter binding](//github.com/vtortola/RedisClient/wiki/Parameter-binding).
 
