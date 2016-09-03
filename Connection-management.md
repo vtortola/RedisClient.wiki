@@ -21,6 +21,12 @@ var endpoints = new []
 _client = new RedisClient(endpoints))
 await _client.ConnectAsync(CancellationToken.None).ConfigureAwait(false);
 ``` 
+There is possibility of running pre-initialization commands that will be executed even before than the initialization routines. For example, if the Redis instance requires authentication you must execute `AUTH <password>` in first place.
+
+```cs
+var options = new RedisClientOptions();
+options.InitializationCommands.Add(new PreInitializationCommand("auth @password", new { password = "vtortola" }));
+```
 
 Multiple parameters of the connections can be tweaked throw the [configuration options](//github.com/vtortola/RedisClient/wiki/Options). 
 
