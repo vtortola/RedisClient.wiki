@@ -68,7 +68,7 @@ channel.Execute("hmset @customerKey @data",
 ```
 Later on, it is possible to do the reverse process (binding the hash to a class) using [output binding](//github.com/vtortola/RedisClient/wiki/Getting-results).
 
-### `IEnumerable<KeyValuePair<TKey, TValue>>` and `IEnumerable<Tuple<T1,T2>>`
+### IEnumerable<KeyValuePair<TKey, TValue>> and IEnumerable<Tuple<T1,T2>>
 Similarly, it is possible to use a `IEnumerable<KeyValuePair<TKey, TValue>>` (and hence a `IDictionary<TKey,TValue>) and IEnumerable<Tuple<T1,T2>>` as parameters.
 
 This is handy for example for executing [`ZADD`](http://redis.io/commands/zadd) with multiple values.
