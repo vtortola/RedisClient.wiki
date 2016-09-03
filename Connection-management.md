@@ -25,7 +25,8 @@ There is possibility of running pre-initialization commands that will be execute
 
 ```cs
 var options = new RedisClientOptions();
-options.InitializationCommands.Add(new PreInitializationCommand("auth @password", new { password = "vtortola" }));
+var authCommand = new PreInitializationCommand("auth @password", new { password = "vtortola" });
+options.InitializationCommands.Add(authCommand);
 ```
 
 Multiple parameters of the connections can be tweaked throw the [configuration options](//github.com/vtortola/RedisClient/wiki/Options). 
