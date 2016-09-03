@@ -31,7 +31,7 @@ result.ThrowErrorIfAny();
 
 #### Getting results
 
- * `.GetXXX` methods: will try to read the value as `XXX` type, and will throw an `RedisClientCastException` if the data is not in the expected type.
+ * `.GetXXX` methods will try to read the value as `XXX` type, and will throw an `RedisClientCastException` if the data is not in the expected type.
 ```cs
 var result = channel.Execute(@"
                      set examplekey 0
@@ -40,7 +40,13 @@ var value = result[0].GetInteger();  // gets 1
 var svalue = result[0].GetString(); // throws RedisClientCastException, because INCR always returns a integer
 ```
 
- * `.AsXXX` methods: will try to read the value as `XXX` type, or parse it as `XXX` (there is no `.GetDouble()` because Redis only returns string, integer or error, but there is a `.AsDouble()`.
+ * `.GetXXXArray()` methods can be used to read a result that is a list of values:
+```cs
+var result = channel.Execute("hmget myhash Id Name Surname");
+var value = result[0].GetStringArray();  // gets a String[3]
+```
+
+ * `.AsXXX` methods will try to read the value as `XXX` type, or parse it as `XXX` (there is no `.GetDouble()` because Redis only returns string, integer or error, but there is a `.AsDouble()`.
 ```cs
 var result = channel.Execute(@"
                      set examplekey 0
@@ -50,21 +56,25 @@ var svalue = result[0].AsString(); // gets "1"
 var dvalue = result[0].AsDouble(); // gets 1.0D
 ```
 
- * `.AsEnum()`:
-
 ### Output binding
- * `.AsObjectCollation<T>()` allows to bind the result to an object by parsing a sequence of key-value pairs, and bind it to the object properties. For example `member1 value1 member2 value2` will be bound as `{ member1 = "value1", member2 = "value2" }`.
- * `.AsDictionaryCollation<TKey, TValue>()` allows to bind the result to an object by parsing a sequence of key-value pairs as `KeyValuePair<>`.
- 
- ```cs
-using (var channel = _client.CreateChannel())
-{
-        var results = await channel.ExecuteAsync(@"
-                                    incr mycounter
-                                    hgetall @customer",
-                                    new { customer = "customer:" + customerId )
-                                    .ConfigureAwait(false);
-        var value = results[0].GetInteger();
-        var obj = results[1].AsObjectCollation<Customer>();
-}
+
+#### Enums
+
+ * `.AsEnum()` can parse a value and returns the enum value. 
+```cs
+var result = channel.Execute(@"hget examplekey Status");
+var val = result[0].AsEnum<Status>();
 ```
+
+#### Objects
+`.AsObjectCollation<T>()` allows to bind the result to an object by parsing a sequence of key-value pairs, and bind it to the object properties. Only properties with integral types, `String`, `DateTime`, enums and their `Nullable<>` counterparts are supported.
+
+For example `member1 value1 member2 value2` will be bound as `{ member1 = "value1", member2 = "value2" }`. By default, it will ignore missing properties and property type mismatches, but these are configurable through two optional parameters named `ignoreMissingMembers`and `ignoreTypeMismatchMembers` respectively.
+ ```cs
+var result = channel.Execute("hgetall @customer",
+                              new { customer = "customer:" + customerId });
+var obj = results[1].AsObjectCollation<Customer>();
+```
+
+#### Dictionaries
+ * `.AsDictionaryCollation<TKey, TValue>()` allows to bind the result to an object by parsing a sequence of key-value pairs as `KeyValuePair<>`.
