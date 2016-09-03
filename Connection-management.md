@@ -36,3 +36,68 @@ The shared commander pool is configured through `RedisClientOptions.ExclusivePoo
 It is another pool of TCP connections that are shared across all channels like the shared commander pool that also uses [multiplexing](//en.wikipedia.org/wiki/Multiplexing) and [pipelining](//en.wikipedia.org/wiki/Pipeline_(computing)). The statements that contains Redis commands about subscription management are executed in the first TCP idle subscriber connection or the one with less load. The channel holds this subscriber connection as **its assigned subscriber connection** for further subscription commands. Each subscriber connection manages which channels have subscriptions on going and is able to route the `MESSAGE` and `PMESSAGE` messages to the appropriate ones. 
 
 [Read more about subscribing to topics](//github.com/vtortola/RedisClient/wiki/Subscribing).
+
+### Command routing
+Depending on the structure of your command, statements can be routed to different connections seamlessly.
+For example
+
+**Note:** for the sake of the examples, parameter binding is not being used, but performance wise is very unrecomended to use it this way. [Read more about parameter binding)](//github.com/vtortola/RedisClient/wiki/Parameter-binding).
+
+#### Simple example
+This simple command will be sent to the shared commander pool. 
+```cs
+channel.Execute(@"
+        incr keyA
+        incr keyB
+    ");
+```
+ 
+#### Simple example with subscription
+In this example, first statement will be executed in the shared commander pool, the second will be executed in the shared subscriber pool. Also, the channel with remember the selected subscriber connection and will use it from now until `IRedisChannel.Dispose()` is called. 
+```cs
+channel.Execute(@"
+        incr keyA
+        subscribe topicB
+    ");
+```
+
+#### Exclusive example
+This command will get a exclusive connection, execute the command and release it back to the pool when the command returns. 
+```cs
+var result = channel.Execute("brpop listA");
+```
+
+#### Mixed example
+This command will get a exclusive connection, execute the command and release it back to the pool when the command returns. 
+```cs
+// uses shared commander pool
+channel.Execute("incr counter");
+
+// because the unclosed `WATCH`, a connection from the exclusive
+// pool is used. The channel will hold it until it can be released.
+var result = channel.Execute(@"
+                     WATCH mykey
+                     GET mykey");
+
+if(result[1].GetString() != expectedValue)
+{
+   // command is executed in the held exclusive 
+   // connection and it is released back to the pool
+   channel.Execute("UNWATCH");
+}
+else
+{
+    // command is executed in the held exclusive
+    // connection, and because the final `EXEC`, 
+    // the connection is returned back to the exclusive pool
+    result = channel.Execute(@"
+                     MULTI
+                     SET mykey 'whatever value you want'
+                     INCR ops
+                     EXEC");
+}
+
+// Again the shared commander pool is used
+channel.Execute("incr another:counter");
+
+```
