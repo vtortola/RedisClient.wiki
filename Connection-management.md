@@ -1,4 +1,4 @@
-**vtortola.RedisClient**  API has to main fundamental pieces:
+**vtortola.RedisClient**  API has to fundamental parts:
 
  * `RedisClient` class handles the connection management. Usually you have one instance across all your AppDomain (or two instances if you have master/slave). It is a thread safe object, that usually is cached for the extend of your application lifetime.
 
