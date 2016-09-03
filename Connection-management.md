@@ -96,10 +96,10 @@ var result = channel.Execute("brpop listA");
 #### Mixed example
 This command will get a exclusive connection, execute the command and release it back to the pool when the command returns. 
 ```cs
-// uses shared commander pool
+// Uses shared commander pool
 channel.Execute("incr counter");
 
-// because the unclosed `WATCH`, a connection from the exclusive
+// Because the unclosed `WATCH`, a connection from the exclusive
 // pool is used. The channel will hold it until it can be released.
 var result = channel.Execute(@"
                      WATCH mykey
@@ -107,15 +107,15 @@ var result = channel.Execute(@"
 
 if(result[1].GetString() != expectedValue)
 {
-   // command is executed in the held exclusive 
-   // connection and it is released back to the pool
+   // Command is executed in the held exclusive connection.
+   // After execution, connection is returned to the pool.
    channel.Execute("UNWATCH");
 }
 else
 {
-    // command is executed in the held exclusive
-    // connection, and because the final `EXEC`, 
-    // the connection is returned back to the exclusive pool
+    // Command is executed in the held exclusive connection.
+    // Because the final `EXEC` the connection is returned 
+    // back to the exclusive pool.
     result = channel.Execute(@"
                      MULTI
                      SET mykey 'whatever value you want'
