@@ -6,11 +6,11 @@
 
 ### Individual connection management
 
-Connections run initialization routines automatically right after connecting (or reconnecting). They automatically reconnect in case of disconnection:
+Connections run initialization routines automatically right after connecting (or reconnecting).
  * Commander connections: Check for the existence of the required [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) and deploy the ones that do not exist.
  * Subscriber connections: Reestablish all the subscriptions of the channels that were operating through that connection if any.
 
-`RedisClient` has a constructor overload the accepts a collection of `IPEndPoint` rather than a single one. Connections start by using the first one and in case of `SocketException` the choose the next endpoint in rota basis.
+They automatically reconnect in case of disconnection. `RedisClient` has a constructor overload the accepts a collection of `IPEndPoint` rather than a single one. Connections start by using the first one and in case of `SocketException` they choose the next endpoint in rota basis.
 
 ```cs
 var endpoints = new [] 
