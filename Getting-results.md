@@ -1,9 +1,41 @@
-A command execution result implements `IRedisResults`, which allows to inspect the return in every single statement of the command through a `IRedisResultInspector` per statement. 
+When a command is executed, a `IRedisResults` is obtained. It is essentially a collection of `IRedisResultInspector` that are used to inspect the return of each single statement in the command.
+
+Redis only returns errors, strings, integers and arrays of string and/or integers, so it is important to know your [Redis commands](http://redis.io/commands) to know which response type are you expecting.
+
+### Basic inspection
  * Each statement correlates to a position in the `IRedisResults` items. First statement is item 0, and so on.
- * `.RedisType`: indicates the result type.
- * If the result is an error, accessing the statement result will throw a `RedisClientCommandException` with the details of the Redis error. It is possible to get the exception without throwing it using `.GetException()`.
+ * The `.RedisType` property indicates the result type.
+
+#### Checking for errors.
+ * If the result is an error, accessing the statement result will throw a `RedisClientCommandException` with the details of the Redis error. It is possible to get the exception without throwing it by using `.GetException()`.
+```cs
+var result = channel.Execute(@"incrby examplekey");
+if(result[0].RedisType == RedisType.Error)
+{
+    var error = result[0].GetException();
+    // do something with the error...
+}
+```
+
+ * If you are expecting the command to return just `OK`, you can just assert the result:
+```cs
+var result = channel.Execute(@"set examplekey 1");
+result[0].AssertOK();
+```
+
+ * If you do not care about the individual results and you only want to ensure no errors were returned, you can use another helper method named `.ThrowErrorIfAny()`. If errors are found, a `RedisClientMultipleCommandException` will be thrown:
+```cs
+var result = channel.Execute(@"set examplekey 1");
+result.ThrowErrorIfAny();
+```
+
+#### Getting results
+
  * `.GetXXX` methods: will try to read the value as `XXX` type, and will throw an `RedisClientCastException` if the data is not in the expected type.
  * `.AsXXX` methods: will try to read the value as `XXX` type, or parse it as `XXX` (there is no `.GetDouble()` because Redis only returns string, integer or error, but there is a `.AsDouble()`.
+ * `.AsEnum()`:
+
+### Output binding
  * `.AsObjectCollation<T>()` allows to bind the result to an object by parsing a sequence of key-value pairs, and bind it to the object properties. For example `member1 value1 member2 value2` will be bound as `{ member1 = "value1", member2 = "value2" }`.
  * `.AsDictionaryCollation<TKey, TValue>()` allows to bind the result to an object by parsing a sequence of key-value pairs as `KeyValuePair<>`.
  
