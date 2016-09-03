@@ -38,13 +38,12 @@ It is another pool of TCP connections that are shared across all channels like t
 [Read more about subscribing to topics](//github.com/vtortola/RedisClient/wiki/Subscribing).
 
 ### Command routing
-Depending on the structure of your command, statements can be routed to different connections seamlessly.
-For example
+Depending on the structure of your command, statements can be routed to different connections seamlessly. **RedisClient** will return a command execution result when all commands have been executed in their respective connections.
 
-**Note:** for the sake of the examples, parameter binding is not being used, but performance wise is very unrecomended to use it this way. [Read more about parameter binding)](//github.com/vtortola/RedisClient/wiki/Parameter-binding).
+**Note:** for the sake of the examples, parameter binding is not being used, but performance wise is very unrecomended to use it this way. [Read more about parameter binding](//github.com/vtortola/RedisClient/wiki/Parameter-binding).
 
 #### Simple example
-This simple command will be sent to the shared commander pool. 
+In this simple command, both statements will be sent to the shared commander pool. Remember that although they travel one after the other in the same connection, still Redis may interpolate other commands between them, so remember to use `MULTI` if you want to execute them like a single unit.
 ```cs
 channel.Execute(@"
         incr keyA
@@ -99,5 +98,4 @@ else
 
 // Again the shared commander pool is used
 channel.Execute("incr another:counter");
-
 ```
