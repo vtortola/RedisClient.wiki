@@ -46,13 +46,37 @@ channel.Execute("sadd @setKey @data",
 This command will save the values "a", "b" and "c" as part of the set named `mySet`.
 
 ## Advanced binding
+The `Parameter` helper class, allows to sequence (ie: convert into a sequence of simple values):
+ * Objects, as long the property being bound is of one of the cited types before (but not collections).
+ * `IEnumerable<Tuple<T1,T2>>`, as long T1 and T2 are of one of the cited types before (but not collections).
+ * `IEnumerable<KeyValuePair<TKey, TValue>>`, as long TKey and TValue are of one of the cited types before (but not collections).
 
-Object's properties, `IEnumerable<Tuple<,>>` and `IEnumerable<KeyValuePair<,>>` can be sequenced with the `Parameter` helper. This is handy for example saving objects as hashes:
+### Objects
+Given an object of class:
 ```cs
-using (var channel = _client.CreateChannel())
+public class Customer
 {
-    await channel.ExecuteAsync("hmset myObject @data",
-                               new { data = Parameter.SequenceProperties(myObjectInstance))
-                               .ConfigureAwait(false);
+    public Int32 Id { get; set; }
+    public DateTime DateOfBirth { get; set; }
+    public String Name { get; set; }
 }
+```
+The `Parameter` helper is handy to save the object as hash:
+```cs
+channel.Execute("hmset @customerKey @data",
+                new { customerKey = "customer:"+id, data = Parameter.SequenceProperties(myCustomer));
+```
+Later on, it is possible to do the reverse process (binding the hash to a class) using [output binding](//github.com/vtortola/RedisClient/wiki/Getting-results).
+
+### `IEnumerable<KeyValuePair<TKey, TValue>>` and IEnumerable<Tuple<T1,T2>>`
+Similarly, it is possible to use a `IEnumerable<KeyValuePair<TKey, TValue>>` (and hence a `IDictionary<TKey,TValue>) and IEnumerable<Tuple<T1,T2>>` as parameters.
+
+This is handy for example for executing [`ZADD`](http://redis.io/commands/zadd) with multiple values.
+
+```cs
+var values = new List<KeyValuePair<Int32, String>>();
+for (int i = 0; i < 10; i++)
+    values.Add(new KeyValuePair<Int32, String>(i, "member" + i));
+
+channel.Execute(@"ZADD examplekey @values", new { values = Parameter.Sequence(values)});
 ```
