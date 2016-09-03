@@ -22,6 +22,8 @@ _client = new RedisClient(endpoints))
 await _client.ConnectAsync(CancellationToken.None).ConfigureAwait(false);
 ``` 
 
+Multiple parameters of the connections can be tweaked throw the [configuration options](//github.com/vtortola/RedisClient/wiki/Options). 
+
 ### Connection pools
 
 The client uses three connection pools:
