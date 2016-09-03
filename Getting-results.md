@@ -32,7 +32,24 @@ result.ThrowErrorIfAny();
 #### Getting results
 
  * `.GetXXX` methods: will try to read the value as `XXX` type, and will throw an `RedisClientCastException` if the data is not in the expected type.
+```cs
+var result = channel.Execute(@"
+                     set examplekey 0
+                     incr examplekey");
+var value = result[0].GetInteger();  // gets 1
+var svalue = result[0].GetString(); // throws RedisClientCastException, because INCR always returns a integer
+```
+
  * `.AsXXX` methods: will try to read the value as `XXX` type, or parse it as `XXX` (there is no `.GetDouble()` because Redis only returns string, integer or error, but there is a `.AsDouble()`.
+```cs
+var result = channel.Execute(@"
+                     set examplekey 0
+                     incr examplekey");
+var value = result[0].AsInteger();  // gets 1
+var svalue = result[0].AsString(); // gets "1"
+var dvalue = result[0].AsDouble(); // gets 1.0D
+```
+
  * `.AsEnum()`:
 
 ### Output binding
