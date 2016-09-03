@@ -22,6 +22,6 @@
  * **Minimum**(`Int32`): Minimum number of Redis connections in the exclusive commander pool. Default:`10`.
  * **Maximum**(`Int32`): Maximum number of Redis connections in the exclusive commander pool. Default:`50`.
 
-* **Procedures**(`ProcedureLoader`): Allows to set the [procedures](//github.com/vtortola/RedisClient/wiki/Procedures)that will be used in Redis. [Read more about procedure management](//github.com/vtortola/RedisClient/wiki/Procedure-management).
+* **Procedures**(`ProcedureLoader`): Allows to set the [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) that will be used in Redis. [Read more about procedure management](//github.com/vtortola/RedisClient/wiki/Procedure-management).
 
 * **InitializationCommands**(`List<PreInitializationCommand>`): Allows to add `PreInitializationCommand` that will be executed first in each Redis connection. [Read more about initialization commands](//github.com/vtortola/RedisClient/wiki/Connection-management#individual-connection-management).
