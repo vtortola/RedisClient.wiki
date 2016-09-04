@@ -1,1 +1,67 @@
-Todo
+### Overview
+In Redis is possible to have [server-side scripting with LUA scripts](http://redis.io/commands/eval). They come very handy for avoiding multiple round trips, and have the feature of being [atomic](http://redis.io/commands/eval#atomicity-of-scripts), so [scripts do not need to use `WATCH`](http://redis.io/topics/transactions#redis-scripting-and-transactions).
+
+In **vtortola.RedisClient** server-side scripting is provided through "procedures", that are just a way of wrapping your [LUA](https://www.lua.org/) scripts with an alias and parameter binding to easing their use and invocation.
+
+Procedures are declared once in the configuration, and the client makes sure they are always deployed to the Redis instance. [Read more about procedures management](//github.com/vtortola/RedisClient/wiki/Procedure-management).
+
+When working with LUA in Redis, you get the parameters through the `KEYS` and `ARGV` parameters. In RedisClient's procedures, parameters are declared in the procedure signature and a small portion of code is injected into the LUA script to bind `KEYS` and `ARGV` to your defined parameters.
+
+### Declaration
+Rather than just providing the LUA code, they need to be wrapped in what is called a procedure:
+```
+proc Sum(a, b)
+    return a + b
+endproc
+```
+
+Afterwards, the procedure can be executed by just invoking its alias (in this case `Sum`) and the two parameters (without parenthesis).
+
+#### Parameter cardinality
+Procedures accepts single and collection parameters:
+ * `myparameter` will expect a single value'.
+ * `myparameters[]` will expect one or more parameters as an array. They are [LUA arrays](https://www.lua.org/pil/11.1.html).
+
+Array parameters are variable length. The lengh is decided at the moment of binding (during invocation), so the parameter will have as many elements as the value being bound to it.
+
+#### Keys
+Parameters can be passed as keys to the script (important for clustering) using the `$` prefix, **either in single or collection parameters**. 
+The parameter (or parameters) will be passed in `KEYS` rather than in `ARGV`.
+```
+proc SumAndStore($key, a, b)
+    local result = a + b
+    return redis.call('SET', $key, result)
+endproc
+```
+
+### Example
+
+#### Declaration
+```
+-- sums the content of a and stored the content
+-- into the key specified in <asum>
+proc sumAndStore($asum, a[])
+   local function sum(t)
+       local sum = 0
+       for i=1, table.getn(t), 1 
+       do 
+          sum = sum + t[i]
+       end
+       return sum
+   end
+   local result = sum(a)
+   return redis.call('set', asum, result)
+endproc
+``` 
+#### Invocation
+```cs
+using (var channel = _client.CreateChannel())
+{
+    var result = await channel.ExecuteAsync(@"
+                               sumAndStore @key @values",
+                               new { key = "mysum", values = new [] { 1, 2, 3} }
+                               ).ConfigureAwait(false);
+    result[0].AssertOK();
+}
+``` 
+This will store the value `6` as string in the key `mysum` and will return `OK`. The value `mysum` is passed in `KEYS` rather than in `ARGV`.
