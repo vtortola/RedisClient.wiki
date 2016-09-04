@@ -7,6 +7,8 @@ Consider this example:
  * Connection1 sends the command to Redis.
 * Channel2 also executes `subscribe post:123:notifications`, through Connection1.
  * Connection1 is aware that is already subscribed to that, so it does not send any command to Redis.
+* A message for the topic `post:123:notifications` arrives to Connection1.
+ * Both Channel1 and Channel2 are notified.
 * Channel1 disposes or executes `unsubscribe post:123:notifications`.
  * It is executed also through Connection1 because it remembers the connection that was assigned to it, however since Channel2 is subscribed to that, the channel does not send any command to Redis.
 * Channel2 disposes or executes `unsubscribe post:123:notifications`.
