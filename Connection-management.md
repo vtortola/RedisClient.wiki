@@ -25,7 +25,7 @@ There is possibility of running pre-initialization commands that will be execute
 
 ```cs
 var options = new RedisClientOptions();
-var authCommand = new PreInitializationCommand("auth @password", new { password = "vtortola" });
+var authCommand = new PreInitializationCommand("auth @password", new { password = "yourpassword" });
 options.InitializationCommands.Add(authCommand);
 ```
 
@@ -39,10 +39,14 @@ The client uses three connection pools:
   * Exclusive commander pool.
   * Shared subscriber pool.
 
+Which pool is selected for which command is done transparently by the channel.
+
 #### Shared commander pool
 It is a pool of TCP connections that are shared across all channels. When a command needs to be executed, first TCP idle connection or the one with less load is selected to execute the command and handle the result to the caller. Commands from multiple channels can be executed safely through the same TCP connection thanks to [multiplexing](//en.wikipedia.org/wiki/Multiplexing) and [pipelining](//en.wikipedia.org/wiki/Pipeline_(computing)), so **thousands of channels may be operating through a handful of TCP connections seamlessly**.
 
 The shared commander pool is configured through `RedisClientOptions.MultiplexPoolOptions.CommandConnections`, where an integer indicates how many connections you want to keep in the shared commander pool.
+
+**This is the faster commander pool**.
 
 [Read more about available options](//github.com/vtortola/RedisClient/wiki/Options).
 
@@ -53,7 +57,7 @@ It is a pool of TCP connections from which a connection can be selected for excl
    * Leaving open a transaction with `MULTI`. When `EXEC` or `DISCARD` is executed, the connection will be returned to the exclusive pool.
    * Leaving open a watch with `WATCH`. When `EXEC`, `DISCARD` or `UNWATCH` is executed, the connection will be returned to the exclusive pool.
 
-Obviously using the exclusive pool is less performant than using the shared pool. The use of [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) is preferred.
+Obviously the **exclusive pool is less performant than the shared pool**. You will probably use the exclusive pool for operations where you need optimistic concurrency using `WATCH` like in this [example](), a way to prevent this is the [use of LUA scripts](http://redis.io/topics/transactions#redis-scripting-and-transactions), that in **vtortola.RedisClient** is done through [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) is preferred.
 
 The shared commander pool is configured through `RedisClientOptions.ExclusivePoolOptions`, where two integers control the maximum and minimum number of connections you want to have in the shared pool.
 
