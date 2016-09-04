@@ -44,6 +44,17 @@ proc SumAndStore($key, a, b)
     return redis.call('SET', $key, result)
 endproc
 ```
+
+#### Invocation
+For invoking a procedure, just indicate the procedure alias and the parameters (without parenthesis):
+```cs
+var result = await channel.ExecuteAsync(@"
+                           SumAndStore @key @valueA @valueB",
+                           new { key = "mysum", valueA = 3, valueB = 4 })
+                           .ConfigureAwait(false);
+result[0].AssertOK();
+``` 
+
 ### Example
 #### Declaration
 ```
