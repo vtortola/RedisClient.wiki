@@ -1,6 +1,6 @@
 Subscription commands are routed to the [shared subscriber pool](https://github.com/vtortola/RedisClient/wiki/Connection-management#shared-subscriber-pool).
 
-Multiple channels may be managing their subscriptions through the same connection. Such connection aggregates the Redis topics to which the channels are subscribed, and keeps track of how many channels are subscribed to each topic. 
+**Multiple channels may be managing their subscriptions through the same connection**. Such connection aggregates the Redis topics to which the channels are subscribed, and keeps track of how many channels are subscribed to each topic. 
 
 Consider this example:
 * Channel1 executes `subscribe post:123:notifications`, through Connection1.
