@@ -20,7 +20,7 @@ Afterwards, the procedure can be executed by just invoking its alias (in this ca
 #### Parameter cardinality
 Procedures accepts single and collection parameters:
  * `myparameter` will expect a single value'.
- * `myparameters[]` will expect one or more parameters as an array. They are [LUA arrays](https://www.lua.org/pil/11.1.html).
+ * `myparameters[]` will expect one or more values as an array. They are [LUA arrays](https://www.lua.org/pil/11.1.html).
 
 Array parameters are variable length. The lengh is decided at the moment of binding (during invocation), so the parameter will have as many elements as the value being bound to it.
 
