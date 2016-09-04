@@ -33,9 +33,7 @@ proc SumAndStore($key, a, b)
     return redis.call('SET', $key, result)
 endproc
 ```
-
 ### Example
-
 #### Declaration
 ```
 -- sums the content of a and stored the content
