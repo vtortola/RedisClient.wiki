@@ -60,7 +60,7 @@ result[0].AssertOK();
 ```
 -- sums the content of <a[]> and stores the content
 -- into the key specified in <asum>
-proc sumAndStore($asum, a[])
+proc AggregateSumAndStore($asum, a[])
    local function sum(t)
        local sum = 0
        for i=1, table.getn(t), 1 
@@ -78,7 +78,7 @@ endproc
 using (var channel = _client.CreateChannel())
 {
     var result = await channel.ExecuteAsync(@"
-                               sumAndStore @key @values",
+                               AggregateSumAndStore @key @values",
                                new { key = "mysum", values = new [] { 1, 2, 3} }
                                ).ConfigureAwait(false);
     result[0].AssertOK();
