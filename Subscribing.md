@@ -3,16 +3,16 @@ Subscription commands are routed to the [shared subscriber pool](https://github.
 Multiple channels may be managing their subscriptions through the same connection. Such connection aggregates the Redis topics to which the channels are subscribed, and keeps track of how many channels are subscribed to each topic. 
 
 Consider this example:
-* Channel1 executes 'subscribe post:123:notifications', through Connection1.
+* Channel1 executes `subscribe post:123:notifications`, through Connection1.
  * Connection1 sends the command to Redis.
-* Channel2 also executes 'subscribe post:123:notifications', through Connection1.
+* Channel2 also executes `subscribe post:123:notifications`, through Connection1.
  * Connection1 is aware that is already subscribed to that, so it does not send any command to Redis.
-* Channel1 disposes or executes 'unsubscribe post:123:notifications'.
+* Channel1 disposes or executes `unsubscribe post:123:notifications`.
  * It is executed also through Connection1 because it remembers the connection that was assigned to it, however since Channel2 is subscribed to that, the channel does not send any command to Redis.
-* Channel2 disposes or executes 'unsubscribe post:123:notifications'.
- * It is executed also through Connection1 because it remembers the connection that was assigned to it, this time since there are no more channels subscribed to that, it sends the 'unsubscribe post:123:notifications' command to Redis.
+* Channel2 disposes or executes `unsubscribe post:123:notifications`.
+ * It is executed also through Connection1 because it remembers the connection that was assigned to it, this time since there are no more channels subscribed to that, it sends the `unsubscribe post:123:notifications` command to Redis.
 
-This subscription aggregation comes very handy for having many mostly-idle listeners like when using `WebSockets`.
+This **subscription aggregation comes very handy for having many mostly-idle listeners** like when using `WebSockets`.
 
 `IRedisChannel` exposes a `NotificationHandler` property that can be used to get or set a handler for messages received by this channel. The handler will receive `RedisNotification` objects containing the message data.
 ```cs
