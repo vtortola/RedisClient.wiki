@@ -25,7 +25,8 @@ Procedures accepts single and collection parameters:
 Array parameters are variable length. The lengh is decided at the moment of binding (during invocation), so the parameter will have as many elements as the value being bound to it.
 
 #### Keys
-Parameters can be passed as keys to the script (important for clustering) using the `$` prefix, **either in single or collection parameters**. 
+Parameters can be passed as keys to the script (important for clustering) using the `$` prefix, **either in single or collection parameters**. Remember to use the key parameter without the `$` symbol in the body of your procedure.
+
 The parameter (or parameters) will be passed in `KEYS` rather than in `ARGV`.
 ```
 proc SumAndStore($key, a, b)
@@ -36,7 +37,7 @@ endproc
 ### Example
 #### Declaration
 ```
--- sums the content of a and stored the content
+-- sums the content of <a[]> and stores the content
 -- into the key specified in <asum>
 proc sumAndStore($asum, a[])
    local function sum(t)
