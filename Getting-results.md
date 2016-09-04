@@ -36,8 +36,8 @@ result.ThrowErrorIfAny();
 var result = channel.Execute(@"
                      set examplekey 0
                      incr examplekey");
-var value = result[0].GetInteger();  // gets 1
-var svalue = result[0].GetString(); // throws RedisClientCastException, because INCR always returns a integer
+var ivalue = result[1].GetInteger();  // gets 1
+var svalue = result[1].GetString();   // throws RedisClientCastException, because INCR always returns a integer
 ```
 
  * `.GetXXXArray()` methods can be used to read a result that is a list of values:
@@ -50,10 +50,10 @@ var value = result[0].GetStringArray();  // gets a String[3]
 ```cs
 var result = channel.Execute(@"
                      set examplekey 0
-                     incr examplekey");
-var value = result[0].AsInteger();  // gets 1
-var svalue = result[0].AsString(); // gets "1"
-var dvalue = result[0].AsDouble(); // gets 1.0D
+                     incrbyfloat examplekey 1.0");
+var ivalue = result[1].AsInteger();  // gets 1
+var svalue = result[1].AsString();   // gets "1.0"
+var dvalue = result[1].AsDouble();   // gets 1.0D
 ```
 
 ### Output binding
