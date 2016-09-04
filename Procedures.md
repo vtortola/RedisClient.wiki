@@ -22,6 +22,16 @@ Procedures accepts single and collection parameters:
  * `myparameter` will expect a single value'.
  * `myparameters[]` will expect one or more values as an array. They are [LUA arrays](https://www.lua.org/pil/11.1.html).
 
+```
+proc Sum(a, b[])
+    for i=1, table.getn(b), 1 
+    do 
+      a = a+ b[i]
+    end
+    return a
+endproc
+```
+
 Array parameters are variable length. The lengh is decided at the moment of binding (during invocation), so the parameter will have as many elements as the value being bound to it.
 
 #### Keys
