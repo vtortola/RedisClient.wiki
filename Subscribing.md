@@ -4,7 +4,7 @@ Subscription commands are routed to the [shared subscriber pool](https://github.
 Each channels selects the subscriber connection with less subscriptions at the moment and remembers it for the length of the channel lifetime. This selection is done in a lazy way, meaning that if the channel never tries to execute a subscription command (`SUBSCRIBE`, `PSUBSCRIBE`, etc..) it will never select a subscriber connection. 
 
 ### Aggregation
-One important feature of subscriber connections is that they aggregate the topics to which its channels are subscribed too. Each connection aggregates the Redis topics and keeps track of how many channels are subscribed to each topic. 
+One important feature of RedisClient's subscriber connections is that they aggregate the topics to which its channels are subscribed too. Each connection aggregates the Redis topics and keeps track of how many channels are subscribed to each topic. 
 
 On channel disposal, if there are ongoing subscriptions for the channel, they will be cleared up. Make sure you always dispose your channels.
 
