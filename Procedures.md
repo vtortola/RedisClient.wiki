@@ -1,7 +1,7 @@
 ### Overview
 In Redis is possible to have [server-side scripting with LUA scripts](http://redis.io/commands/eval). They come very handy for avoiding multiple round trips, and have the feature of being [atomic](http://redis.io/commands/eval#atomicity-of-scripts), so [scripts do not need to use `WATCH`](http://redis.io/topics/transactions#redis-scripting-and-transactions).
 
-In **vtortola.RedisClient** server-side scripting is provided through "procedures", that are just a way of wrapping your [LUA](https://www.lua.org/) scripts with an alias and parameter binding to easing their use and invocation.
+In **vtortola.RedisClient** server-side scripting is provided through "procedures", that is just a way of wrapping your [LUA](https://www.lua.org/) scripts with an alias and parameter binding for easing their use and invocation.
 
 Procedures are declared once in the configuration, and the client makes sure they are always deployed to the Redis instance. [Read more about procedures management](//github.com/vtortola/RedisClient/wiki/Procedure-management).
 
