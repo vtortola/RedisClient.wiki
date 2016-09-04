@@ -42,7 +42,7 @@ The client uses three connection pools:
 Which pool is selected for which command is done transparently by the channel.
 
 #### Shared commander pool
-It is a pool of TCP connections that are shared across all channels. When a command needs to be executed, first TCP idle connection or the one with less load is selected to execute the command and handle the result to the caller. Commands from multiple channels can be executed safely through the same TCP connection thanks to [multiplexing](//en.wikipedia.org/wiki/Multiplexing) and [pipelining](//en.wikipedia.org/wiki/Pipeline_(computing)), so **thousands of channels may be operating through a handful of TCP connections seamlessly**.
+It is a pool of TCP connections that are shared across all channels. When a subscriber command needs to be executed, first TCP idle connection or the one with less load is selected to execute the command and handle the result to the caller. Commands from multiple channels can be executed safely through the same TCP connection thanks to [multiplexing](//en.wikipedia.org/wiki/Multiplexing) and [pipelining](//en.wikipedia.org/wiki/Pipeline_(computing)), so **thousands of channels may be operating through a handful of TCP connections seamlessly**.
 
 The shared commander pool is configured through `RedisClientOptions.MultiplexPoolOptions.CommandConnections`, where an integer indicates how many connections you want to keep in the shared commander pool.
 
