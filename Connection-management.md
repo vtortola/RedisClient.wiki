@@ -57,7 +57,7 @@ It is a pool of TCP connections from which a connection can be selected for excl
    * Leaving open a transaction with `MULTI`. When `EXEC` or `DISCARD` is executed, the connection will be returned to the exclusive pool.
    * Leaving open a watch with `WATCH`. When `EXEC`, `DISCARD` or `UNWATCH` is executed, the connection will be returned to the exclusive pool.
 
-Obviously the **exclusive pool is less performant than the shared pool**. You will probably use the exclusive pool for operations where you need optimistic concurrency using `WATCH` like in this [example](), a way to prevent this is the [use of LUA scripts](http://redis.io/topics/transactions#redis-scripting-and-transactions), that in **vtortola.RedisClient** is done through [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) is preferred.
+Obviously the **exclusive pool is less performant than the shared pool**. The most of the times you will use the exclusive pool is because you need optimistic concurrency using `WATCH` like in this [example](//github.com/vtortola/RedisClient/wiki/Connection-management#mixed-example). A way to prevent this is the [use of LUA scripts](http://redis.io/topics/transactions#redis-scripting-and-transactions), that in **vtortola.RedisClient** is done through [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) is preferred.
 
 The shared commander pool is configured through `RedisClientOptions.ExclusivePoolOptions`, where two integers control the maximum and minimum number of connections you want to have in the shared pool.
 
