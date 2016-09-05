@@ -9,7 +9,7 @@ Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web ap
  * Editable content.
  * Push notifications via websockets.
 
-<a href="http://vtortola.github.io/SimpleQA/Home.png"><img src="http://vtortola.github.io/SimpleQA/Home.png" style="    max-width: 200px;" /></a>
+<a href="http://vtortola.github.io/SimpleQA/Home.png"><img src="http://vtortola.github.io/SimpleQA/Home.png" style="display:inline-block;max-width: 200px;" /></a>
 
 [Source code is located here](//github.com/vtortola/RedisClient/tree/master/TestApplications/SimpleQA). A [helper application](//github.com/vtortola/RedisClient/tree/master/TestApplications/SimpleQA/StackExchangeDumpLoader) to upload [StackExchange data dumps](https://archive.org/details/stackexchange) into **SimpleQA** is also available. Please note that the purpose of this helper application is to put some data to play with in **SimpleQA**, not to upload a dump of 500Mb. A small data dump like [crafts.stackexchange.com.7z](https://archive.org/download/stackexchange/crafts.stackexchange.com.7z) will do.
 
