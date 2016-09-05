@@ -1,0 +1,12 @@
+**SimpleQA** is a proof of concept of a _Q&A_ site, inspired by the example provided in the book [Redis in Action](//amzn.com/1617290858), and also <strike>a poor imitation of</strike> inspired by [StackExchange](//stackexchange.com/) sites. 
+
+Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web application, like:
+ * Leaderboard.
+ * Pagination.
+ * Session validation.
+ * Tag driven taxonomy.
+ * Editable content.
+ * Push notifications via websockets.
+
+[Source code is located here](//github.com/vtortola/RedisClient/tree/master/TestApplications/SimpleQA). A [helper application](//github.com/vtortola/RedisClient/tree/master/TestApplications/SimpleQA/StackExchangeDumpLoader) to upload [StackExchange data dumps](https://archive.org/details/stackexchange) into **SimpleQA** is also available. Please note that the purpose of this helper application is to put some data to play with in **SimpleQA**, not to upload a dump of 500Mb. A small data dump like [crafts.stackexchange.com.7z](https://archive.org/download/stackexchange/crafts.stackexchange.com.7z) will do.
+
