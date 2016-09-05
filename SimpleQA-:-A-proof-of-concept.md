@@ -9,6 +9,10 @@ Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web ap
  * Editable content.
  * Push notifications via websockets.
 
+Because this is just a proof of concept, the app totally lacks a business/domain layer and all is centered around getting data in and out of Redis with RedisClient.
+
+> I develop this application to learn Redis myself and try different things. So you may find unusual things.
+
 <a target="_blank" href="http://vtortola.github.io/SimpleQA/Home.png"><img src="http://vtortola.github.io/SimpleQA/Home.png" width="600" /></a> 
 
 <a target="_blank" href="http://vtortola.github.io/SimpleQA/HomeTag.png"><img src="http://vtortola.github.io/SimpleQA/HomeTag.png" width="600" /></a>
