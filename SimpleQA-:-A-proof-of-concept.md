@@ -5,6 +5,7 @@ Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web ap
  * Pagination.
  * Session validation.
  * Tag driven taxonomy.
+ * Auto-complete inputs.
  * Editable content.
  * Push notifications via websockets.
 
