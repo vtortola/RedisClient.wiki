@@ -45,6 +45,26 @@ proc SumAndStore($key, a, b)
 endproc
 ```
 
+#### Parameter order
+Parameters can be declared in any order. It does not matter if they are keys or not, single or collections.
+```
+-- sum both vectors and store the result in <key>
+proc ZipAndStore(a[], $key, b[])
+    local result = a
+    local oper = b
+    if table.getn(b) > table.getn(a) then
+        result = b
+        oper = a
+    end
+    for i=1, table.getn(oper), 1 
+    do 
+       result[i] = result[i] + oper[i]
+    end
+    return redis.call('SADD', key, unpack(result))
+endproc
+```
+Calling `"ZipAndStore @avalues @somekey @bvalues", new { avalues = new [1,2,3], bvalues= new [5,6,7,9], somekey = "xx" }` will store `6 8 10 9` in set named "xx".
+
 #### Invocation
 For invoking a procedure, just indicate the procedure alias and the parameters (without parenthesis):
 ```cs
