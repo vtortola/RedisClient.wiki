@@ -32,7 +32,7 @@ proc Sum(a, b[])
 endproc
 ```
 
-Array parameters are variable length. The lengh is decided at the moment of binding (during invocation), so the parameter will have as many elements as the value being bound to it.
+Array parameters have variable length. The length is decided at the moment of binding (during invocation), so the parameter will have as many elements as the [parameter value being bound to it](//github.com/vtortola/RedisClient/wiki/Parameter-binding).
 
 #### Keys
 Parameters can be passed as keys to the script (important for clustering) using the `$` prefix, **either in single or collection parameters**. Remember to use the key parameter without the `$` symbol in the body of your procedure.
