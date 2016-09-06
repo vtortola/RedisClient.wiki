@@ -37,7 +37,7 @@ Array parameters have variable length. The length is decided at the moment of bi
 #### Keys
 Parameters can be passed as keys to the script (important for clustering) using the `$` prefix, **either in single or collection parameters**. Remember to use the key parameter without the `$` symbol in the body of your procedure.
 
-The parameter (or parameters) will be passed in `KEYS` rather than in `ARGV`.
+The parameter (or parameters) marked with `$` will be passed in `KEYS` rather than in `ARGV`.
 ```
 proc SumAndStore($key, a, b)
     local result = a + b
