@@ -41,7 +41,7 @@ The parameter (or parameters) will be passed in `KEYS` rather than in `ARGV`.
 ```
 proc SumAndStore($key, a, b)
     local result = a + b
-    return redis.call('SET', $key, result)
+    return redis.call('SET', key, result)
 endproc
 ```
 
