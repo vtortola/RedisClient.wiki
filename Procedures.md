@@ -66,7 +66,7 @@ endproc
 Calling `"ZipAndStore @avalues @somekey @bvalues", new { avalues = new [1,2,3], bvalues= new [5,6,7,9], somekey = "xx" }` will store `6 8 10 9` in set named "xx".
 
 #### Invocation
-For invoking a procedure, just indicate the procedure alias and the parameters (without parenthesis):
+For invoking a procedure, just indicate the procedure alias and the parameters (without parenthesis) like with [any other Redis command](//github.com/vtortola/RedisClient/wiki/Parameter-binding):
 ```cs
 var result = await channel.ExecuteAsync(@"
                            SumAndStore @key @valueA @valueB",
@@ -74,7 +74,7 @@ var result = await channel.ExecuteAsync(@"
                            .ConfigureAwait(false);
 result[0].AssertOK();
 ``` 
-
+Then you can [inspect the result like usual](//github.com/vtortola/RedisClient/wiki/Getting-results).
 ### Example
 #### Declaration
 ```
