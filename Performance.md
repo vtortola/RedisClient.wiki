@@ -6,7 +6,7 @@ Test machines:
  - Network: 1Gb switched.
 
 
-The objective of these tests is not to figure out which is faster, but just to check if **vtortola.RedisClient** has an acceptable performance. Tests results may vary depending on network configurations, latency, etc..
+The objective of these tests is not to figure out which is faster, but just to check if **vtortola.RedisClient** has an acceptable performance. Tests results may vary depending on network configurations, latency, etc... Also each client may perform better than the others in particular scenarios.
 
 > **Note:**: I configured the clients to the best I could. If you know any other configuration please let me know.
 
@@ -22,7 +22,6 @@ GET <Key3>
 ```
 `<Key>` and `<Key2>` have been prepopulated with 10 values each, and `<Key3>` contains the string `this is a test`.
 The test is run with 10, 25, 50, 75 and 100 concurrent threads. 
-
 
 ### Transaction test
 
