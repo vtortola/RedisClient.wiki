@@ -1,8 +1,34 @@
-A rough performance comparison application that can be found [here](//github.com/vtortola/RedisClient/tree/master/TestApplications/PerformanceComparison), compares **vtortola.RedisClient** to other two .NET Redis clients. The test has been done in a Intel Xeon ES1660 v3 3GHz with 32Gb of RAM and Redis for Windows (I will update with Redis Linux when I can).
+A performance comparison application that can be found [here](//github.com/vtortola/RedisClient/tree/master/TestApplications/PerformanceComparison), compares **vtortola.RedisClient** to other two .NET Redis clients. 
 
-> **Note:**: I am not completely sure of the configuration parameters I have used in the other two. If you know a better way of configuring them to be faster, please let me know.
+Test machines:
+ - Server: Intel Xeon with Redis 3.2.3 on Debian 8.
+ - Client: Intel Core i7 with Windows 8.1.
+ - Network: 1Gb switched.
 
-The test measures how long does it take to execute 1000 times the following operation:
+
+The objective of these tests is not to figure out which is faster, but just to check if **vtortola.RedisClient** has an acceptable performance. Tests results may vary depending on network configurations, latency, etc..
+
+> **Note:**: I configured the clients to the best I could. If you know any other configuration please let me know.
+
+### Pipelined reads test
+
+<img src="http://vtortola.github.io/rcclientperfPipe.png">
+
+In this test, each thread executes the following routine 10000 times:
+```
+SMEMBERS <Key>
+SMEMBERS <Key2>
+GET <Key3>
+```
+`<Key>` and `<Key2>` have been prepopulated with 10 values each, and `<Key3>` contains the string `this is a test`.
+The test is run with 10, 25, 50, 75 and 100 concurrent threads. 
+
+
+### Transaction test
+
+<img src="http://vtortola.github.io/rcclientperfTran.png">
+
+In this test, each thread executes the following routine 10000 times:
 ```
 MULTI
 INCR <Key>
@@ -10,8 +36,7 @@ SET <OtherKey> <Value>
 HMSET <Anotherkey> <Member1> <Value1> <Member2> <Value2>
 EXEC
 ```
-It tries with 10, 25, 50, 100, 200 and 500 concurrent users. For each user amount it tries 10 times, and it selects the minimal, considering that one the fastest the component can go (averaged times did not change much the shape of the graph).
+The test is run with 10, 25, 50, 75 and 100 concurrent threads. 
 
-<img style="display:block" src="http://vtortola.github.io/redisclientperf.png?what">
 
-The objective of this test is not to figure out which is faster, but just to check if **vtortola.RedisClient** has an acceptable performance.
+
