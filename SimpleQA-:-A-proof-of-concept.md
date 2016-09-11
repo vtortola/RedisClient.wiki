@@ -1,4 +1,6 @@
-**SimpleQA** is a proof of concept of a _Q&A_ site, inspired by the example provided in the book [Redis in Action](//amzn.com/1617290858), and also <strike>a poor imitation of</strike> inspired by [StackExchange](//stackexchange.com/) sites. 
+**SimpleQA** is a proof of concept of a _Q&A_ site, inspired by the example provided in the book [Redis in Action](//amzn.com/1617290858), and also <strike>a poor imitation of</strike> inspired by [StackExchange](//stackexchange.com/) sites.
+
+> This app is still in development process. I develop this application to learn Redis myself and try different things, so you may find parts that need more work than others.
 
 Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web application, like:
  * Leaderboard.
@@ -10,8 +12,6 @@ Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web ap
  * Push notifications via websockets.
 
 Because this is just a proof of concept, the app totally lacks a business/domain layer and all is centered around getting data in and out of Redis with RedisClient.
-
-> I develop this application to learn Redis myself and try different things. So you may find unusual things.
 
 <a target="_blank" href="http://vtortola.github.io/SimpleQA/Home.png"><img src="http://vtortola.github.io/SimpleQA/Home.png" width="600" /></a> 
 
