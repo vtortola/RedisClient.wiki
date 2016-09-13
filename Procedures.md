@@ -75,6 +75,10 @@ var result = await channel.ExecuteAsync(@"
 result[0].AssertOK();
 ``` 
 Then you can [inspect the result like usual](//github.com/vtortola/RedisClient/wiki/Getting-results).
+
+### Debugging
+There is available a [procedure debugger launcher](//github.com/vtortola/RedisClient/wiki/Procedure-Debugger) that allows you to debug your procedures.
+
 ### Example
 #### Declaration
 ```
