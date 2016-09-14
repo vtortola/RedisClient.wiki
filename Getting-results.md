@@ -57,7 +57,7 @@ var dvalue = result[1].AsDouble();   // gets 1.0D
 ```
 
 #### Expanding results
- * `.AsResults()` method: will expand a single result as another collection of `IRedisResultInspector`. When using LUA scripts (see ["procedures"](//github.com/vtortola/RedisClient/wiki/Procedures)), the result of a script execution maybe multiple results coming from multiple commands that have been executed in the script.
+ * `.AsResults()` method: will expand a single result as another collection of `IRedisResultInspector`. When using LUA scripts (see ["procedures"](//github.com/vtortola/RedisClient/wiki/Procedures)), the result of a script execution may be multiple results coming from multiple commands that have been executed in the script.
 ```cs
 // Execute procedure
 var result = channel.Execute("ZPaginate @key @page @items", 
