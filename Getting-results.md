@@ -56,6 +56,21 @@ var svalue = result[1].AsString();   // gets "1.0"
 var dvalue = result[1].AsDouble();   // gets 1.0D
 ```
 
+#### Expanding results
+ * `.AsResults()` method: will expand a single result as another collection of `IRedisResultInspector`. When using LUA scripts (see ["procedures"](//github.com/vtortola/RedisClient/wiki/Procedures)), the result of a script execution maybe multiple results coming from multiple commands that have been executed in the script.
+```cs
+// Execute procedure
+var result = channel.Execute("ZPaginate @key @page @items", 
+                              new { key = "products:bydate",  page=3, items=10 });
+
+// Expand result of the first line as a collection of results
+var hashes = result[0].AsResults();
+
+// Bind each hash to an object
+// Where <Product> is a class with properties that match the hash keys.
+var products = hashes.Select(h => h.AsObjectCollation<Product>()).ToArray();
+```
+
 ### Output binding
 
 #### Enums
