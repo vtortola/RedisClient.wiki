@@ -10,9 +10,21 @@ The objective of these tests is not to figure out which is faster, but just to c
 
 > **Note:**: I configured the clients to the best I could. If you know any other configuration please let me know.
 
+### Single command test
+The objective of this test is to check the performance running single commands.
+
+<img src="http://vtortola.github.io/RCPerf/single.png">
+
+In this test, each thread executes the following routine 10000 times:
+```
+INCR <Key>
+```
+The test is run with 10, 25, 50, 75 and 100 concurrent threads.
+
 ### Pipelined reads test
 The objective of this test is to check the performance of running multiple Redis commands at the same time to get multiple data elements.
-<img src="http://vtortola.github.io/rcclientperfPipe.png">
+
+<img src="http://vtortola.github.io/RCPerf/pipeline.png">
 
 In this test, each thread executes the following routine 10000 times:
 ```
@@ -25,7 +37,8 @@ The test is run with 10, 25, 50, 75 and 100 concurrent threads.
 
 ### Transaction test
 The objective of this test is to check the performance running multiple commands as a transaction.
-<img src="http://vtortola.github.io/rcclientperfTran.png">
+
+<img src="http://vtortola.github.io/RCPerf/transactions.png">
 
 In this test, each thread executes the following routine 10000 times:
 ```
