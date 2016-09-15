@@ -18,9 +18,9 @@
  * **CommandConnections**(`Int32`): Number of Redis connections in the shared commander pool. Default:`2`.
  * **SubscriptionOptions**(`Int32`): Number of Redis connections in the shared subscriber pool. Default:`2`.
 
-* **ExclusivePool**(`ExclusivePoolOptions`): Configuration options for the [exclusive commander pool](//github.com/vtortola/RedisClient/wiki/Connection-management#exclusive-commander-pool).
- * **Minimum**(`Int32`): Minimum number of Redis connections in the exclusive commander pool. Default:`10`.
- * **Maximum**(`Int32`): Maximum number of Redis connections in the exclusive commander pool. Default:`50`.
+* **ExclusivePool**(`ExclusivePoolOptions`): Configuration options for the [exclusive commander pool](//github.com/vtortola/RedisClient/wiki/Connection-management#exclusive-commander-pool). This pool is disabled by default, but features like partial transactions or blocking commands are needed, it is possible to enable it by giving values to this parameters.
+ * **Minimum**(`Int32`): Minimum number of Redis connections in the exclusive commander pool. Default:`0`.
+ * **Maximum**(`Int32`): Maximum number of Redis connections in the exclusive commander pool. Default:`0` (Disabled).
 
 * **Procedures**(`ProcedureLoader`): Allows to set the [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) that will be used in Redis. [Read more about procedure management](//github.com/vtortola/RedisClient/wiki/Procedure-management).
 
