@@ -73,6 +73,8 @@ The channel holds this subscriber connection as **its assigned subscriber connec
 ### Command routing
 Depending on the structure of your command, statements can be routed to different connections seamlessly. A channel will route each statement to the appropriate connection and return a command execution result when all commands have been executed in their respective connections, so you always get a complete result.
 
+The exclusive pool is disabled by default. The aim of this component is to use [procedures](//github.com/vtortola/RedisClient/wiki/Procedures) instead of `WATCH` or multiple round trips to the server. However, if you need to enable it, just give values to the exclusive pool [options](//github.com/vtortola/RedisClient/wiki/Options).
+
 **Note:** for the sake of the examples, parameter binding is not being used, but performance wise is very unrecomended to use it this way. [Read more about parameter binding](//github.com/vtortola/RedisClient/wiki/Parameter-binding).
 
 #### Simple example
