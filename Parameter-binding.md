@@ -1,8 +1,18 @@
 Although is possible to use RedisClient composing strings dynamically, it is unrecommended. Providing command templates will increase the performance since then the command execution plan can be cached.
 
-Parameter binding works passing an object which properties will be bind to the command parameters, identified by a starting '@'. Supported property types are:
+Table of Contents:
+ * [Simple binding](#simple-binding).
+  * [Strings](#Strings).
+  * [DateTime](#DateTime).
+  * [Enums](#Enums).
+  * [Collections](#Collections).
+ * [Advanced binding](#advanced-binding).
+  * [Objects](#Objects).
+  * [IEnumerable&lt;KeyValuePair<, >> and IEnumerable&lt;Tuple<,>>](#ienumerablekeyvaluepairtkey-tvalue-and-ienumerabletuplet1t2).
 
 ## Simple binding
+
+Parameter binding works passing an object which properties will be bind to the command parameters, identified by a starting '@'. Supported property types are:
 
  * [Integral types](https://msdn.microsoft.com/en-us/library/exx3b86w(v=vs.80).aspx).
  * `String`.
