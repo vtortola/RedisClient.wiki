@@ -1,3 +1,12 @@
+ * [Overview](#overview).
+ * [Declaration](#declaration).
+  * [Parameter cardinality](#parameter-cardinality).
+  * [Keys](#keys).
+  * [Parameter order](#parameter-order).
+  * [Invocation](#invocation).
+ * [Debugging](#debugging).
+ * [Example](#example).
+
 ### Overview
 In Redis is possible to have [server-side scripting with LUA scripts](http://redis.io/commands/eval). They come very handy for avoiding multiple round trips, and have the feature of being [atomic](http://redis.io/commands/eval#atomicity-of-scripts), so [scripts do not need to use `WATCH`](http://redis.io/topics/transactions#redis-scripting-and-transactions).
 
