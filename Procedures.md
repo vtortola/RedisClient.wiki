@@ -1,4 +1,5 @@
  * [Overview](#overview).
+  * [Why procedures?](#why--procedures).
  * [Declaration](#declaration).
   * [Parameter cardinality](#parameter-cardinality).
   * [Keys](#keys).
