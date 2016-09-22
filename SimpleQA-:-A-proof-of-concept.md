@@ -13,6 +13,12 @@ Its purpose is to test **vtortola.RedisClient** in diverse scenarios in a web ap
 
 Because this is just a proof of concept, the app totally lacks a business/domain layer and all is centered around getting data in and out of Redis with RedisClient.
 
+The app has two main block types:
+ * `IModelBuilder<TRequest,TModel>`: to build the view models that are used in MVC to render the views. They are read only operations, and in a production system using CQRS they may look as they look in this demo. Essentially they just go to the read database and gets the data that is going to be used to render views.
+ * `ICommandExecuter<TCommand, TResult>`: to cause changes in the data. They are read/write operations, and in a production system **WON'T** look like the ones in this demo. Usually this changes are executed in another type of database directly or indirectly (eg: through an event store) and later on those changes are replicated to Redis. However, for the sake of simplicity the changes are executed directly in Redis.
+
+### Screenshots
+
 <a target="_blank" href="http://vtortola.github.io/SimpleQA/Home.png"><img src="http://vtortola.github.io/SimpleQA/Home.png" width="600" /></a> 
 
 <a target="_blank" href="http://vtortola.github.io/SimpleQA/HomeTag.png"><img src="http://vtortola.github.io/SimpleQA/HomeTag.png" width="600" /></a>
