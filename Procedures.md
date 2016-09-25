@@ -17,17 +17,15 @@ Procedures are declared once in the configuration, and the client makes sure the
 
 When working with LUA in Redis, you get the parameters through the `KEYS` and `ARGV` parameters. In RedisClient's procedures, parameters are declared in the procedure signature and a small portion of code is injected into the LUA script to bind `KEYS` and `ARGV` to your defined parameters.
 
-#### Why  [procedures](//github.com/vtortola/RedisClient/wiki/Procedures)?
- * They have all the benefits of regular LUA scripting in Redis, like atomicity and avoiding multiple round trips to the server.
+### Why  procedures?
+ * They have all the benefits of regular LUA scripting in Redis, like atomicity and avoiding multiple round trips to the server, since a procedure is just a way to wrap regular LUA scripts.
  * Multiple procedures can be defined in a same text file since they are limited by `proc` and `endproc` boundaries.
  * RedisClient handles the [procedure deployment](//github.com/vtortola/RedisClient/wiki/Procedure-management).
  * Procedures are invoked by name rather than using `EVAL` or `EVALSHA`.
- * Instead passing parameter values in `KEYS` and `ARGV` arrays, and having to hardcore the index location of the data in those arrays, named parameters are used.
- * [Array parameters of arbitrary length](//github.com/vtortola/RedisClient/wiki/Procedures#parameter-cardinality) are supported, being the length of those arrays defined at parameter value binding time.
+ * Instead passing parameter values in `KEYS` and `ARGV` arrays, and having to hardcore the index location of the data in those arrays, **named parameters are used**.
+ * [**Array parameters of arbitrary length**](//github.com/vtortola/RedisClient/wiki/Procedures#parameter-cardinality) are supported, being the length of those arrays defined at parameter value binding time.
  * Procedures in RedisClient use the same [parameter binding](//github.com/vtortola/RedisClient/wiki/Parameter-binding) capabilities than for regular Redis commands.
  * Procedure results can be [inspected](//github.com/vtortola/RedisClient/wiki/Getting-results) as any other Redis command.
- * [Learn more about procedures](//github.com/vtortola/RedisClient/wiki/Procedures).
-
 
 ### Declaration
 Rather than just providing the LUA code, they need to be wrapped in what is called a procedure:
