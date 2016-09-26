@@ -88,7 +88,7 @@ proc ZipAndStore(a[], $key, b[])
     return redis.call('SADD', key, unpack(result))
 endproc
 ```
-Calling `"ZipAndStore @avalues @somekey @bvalues", new { avalues = new [1,2,3], bvalues= new [5,6,7,9], somekey = "xx" }` will store `6 8 10 9` in set named "xx".
+Calling `"ZipAndStore @avalues @somekey @bvalues", new { avalues = new []{1,2,3}, bvalues= new []{5,6,7,9}, somekey = "xx" }` will store `6 8 10 9` in set named "xx".
 
 #### Invocation
 For invoking a procedure, just indicate the procedure alias and the parameters (without parenthesis) like with [any other Redis command](//github.com/vtortola/RedisClient/wiki/Parameter-binding):
