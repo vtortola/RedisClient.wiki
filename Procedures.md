@@ -1,13 +1,15 @@
- * [Overview](#overview).
-  * [Why procedures?](#why--procedures).
-  * [Simple procedure example](#simple-procedure-example).
- * [Declaration](#declaration).
-  * [Parameter cardinality](#parameter-cardinality).
-  * [Keys](#keys).
-  * [Parameter order](#parameter-order).
-  * [Invocation](#invocation).
- * [Debugging](#debugging).
- * [Example](#example).
+ * [Overview](#overview)
+  * [Why procedures?](#why--procedures)
+ * [Declaration](#declaration)
+  * [Parameter cardinality](#parameter-cardinality)
+  * [Keys](#keys)
+  * [Parameter order](#parameter-order)
+  * [Invocation](#invocation)
+ * [Debugging](#debugging)
+ * [Examples](#examples)
+  * [Pagination example](#pagination-example)
+  * [Collection example](#collection-example)
+  * [SimpleQA](#simpleqa) : A proof of concept of a _StackOverflow-ish_ Q&A web application.
 
 ### Overview
 In Redis is possible to have [server-side scripting with LUA scripts](http://redis.io/commands/eval). They come very handy for avoiding multiple round trips, and have the feature of being [atomic](http://redis.io/commands/eval#atomicity-of-scripts), so [scripts do not need to use `WATCH`](http://redis.io/topics/transactions#redis-scripting-and-transactions).
@@ -28,46 +30,6 @@ When working with LUA in Redis, you get the parameters through the `KEYS` and `A
  * Procedures in RedisClient use the same [parameter binding](//github.com/vtortola/RedisClient/wiki/Parameter-binding) capabilities than for regular Redis commands.
  * Procedure results can be [inspected](//github.com/vtortola/RedisClient/wiki/Getting-results) as any other Redis command.
 
-### Simple procedure example
-Imagine a catalog application, with products/services defined as different hashes in the Redis database, where each hash contains the properties of each product, like 
-name, url, stock, description, picture url, etc... Also you have different zsets containing the keys of all products sorted by a specific properties or just grouped by categories. 
-Since there may be a big amount of products, pagination is needed to avoid blowing up the server response with too much data. 
-
-How is this pagination achieved **without server side scripting**? First querying the zset with the desired range to obtain the list of hash keys that need to be retrieved, and then retrieving
-each key (usually) one by one. 
-
-This can be expedited and simplified **with server-side scripting**. For example, you can use a procedure to get the list of products directly, without extra round trips:
-
-```
-proc ZPaginate(zset, page, itemsPerPage)
-	
-	local start  = page * itemsPerPage
-	local stop = start + itemsPerPage - 1
-	local items = redis.call('ZREVRANGE', zset, start, stop)
-
-	local result = {}
-
-	for index, key in ipairs(items) do
-	    result[index] = redis.call('HGETALL', key)
-	end
-
-	return result
-endproc
-```   
-
-Using the templated string syntax you can invoke this procedure easily:
-```cs
-// Execute procedure
-var result = channel.Execute("ZPaginate @key @page @items", 
-                              new { key = "products:bydate",  page=3, items=10 });
-
-// Expand result of the first line as a collection of results
-var hashes = result[0].AsResults();
-
-// Bind each hash to an object
-// Where <Product> is a class with properties that match the hash keys.
-var products = hashes.Select(h => h.AsObjectCollation<Product>()).ToArray();
-```
 
 
 ### Declaration
@@ -142,8 +104,53 @@ Then you can [inspect the result like usual](//github.com/vtortola/RedisClient/w
 ### Debugging
 There is available a [procedure debugger launcher](//github.com/vtortola/RedisClient/wiki/Procedure-Debugger) that allows you to debug your procedures.
 
-### Example
-#### Declaration
+### Examples
+
+#### Pagination Example
+##### Declaration
+Imagine a catalog application, with products/services defined as different hashes in the Redis database, where each hash contains the properties of each product, like 
+name, url, stock, description, picture url, etc... Also you have different zsets containing the keys of all products sorted by a specific properties or just grouped by categories. 
+Since there may be a big amount of products, pagination is needed to avoid blowing up the server response with too much data. 
+
+How is this pagination achieved **without server side scripting**? First querying the zset with the desired range to obtain the list of hash keys that need to be retrieved, and then retrieving
+each key (usually) one by one. 
+
+This can be expedited and simplified **with server-side scripting**. For example, you can use a procedure to get the list of products directly, without extra round trips:
+
+```
+proc ZPaginate(zset, page, itemsPerPage)
+	
+	local start  = page * itemsPerPage
+	local stop = start + itemsPerPage - 1
+	local items = redis.call('ZREVRANGE', zset, start, stop)
+
+	local result = {}
+
+	for index, key in ipairs(items) do
+	    result[index] = redis.call('HGETALL', key)
+	end
+
+	return result
+endproc
+```   
+
+##### Invocation
+Using the templated string syntax you can invoke this procedure easily:
+```cs
+// Execute procedure
+var result = channel.Execute("ZPaginate @key @page @items", 
+                              new { key = "products:bydate",  page=3, items=10 });
+
+// Expand result of the first line as a collection of results
+var hashes = result[0].AsResults();
+
+// Bind each hash to an object
+// Where <Product> is a class with properties that match the hash keys.
+var products = hashes.Select(h => h.AsObjectCollation<Product>()).ToArray();
+```
+
+#### Collection Example
+##### Declaration
 ```
 -- sums the content of <a[]> and stores the content
 -- into the key specified in <asum>
@@ -160,7 +167,7 @@ proc AggregateSumAndStore($asum, a[])
    return redis.call('set', asum, result)
 endproc
 ``` 
-#### Invocation
+##### Invocation
 ```cs
 using (var channel = _client.CreateChannel())
 {
@@ -172,3 +179,8 @@ using (var channel = _client.CreateChannel())
 }
 ``` 
 This will store the value `6` as string in the key `mysum` and will return `OK`. The value `mysum` is passed in `KEYS` rather than in `ARGV`.
+
+#### SimpleQA
+[SimpleQA](//github.com/vtortola/RedisClient/wiki/SimpleQA-:-A-proof-of-concept) is a proof of concept of a Q&A site using procecures. It based on the example provided in the book Redis in Action, and also <strike>a poor imitation of</strike> inspired by StackExchange sites.
+
+<a target="_blank" href="//github.com/vtortola/RedisClient/wiki/SimpleQA-:-A-proof-of-concept"><img src="http://vtortola.github.io/SimpleQA/Home.png" width="600" /></a> 
