@@ -107,7 +107,7 @@ There is available a [procedure debugger launcher](//github.com/vtortola/RedisCl
 ### Examples
 
 #### Pagination Example
-##### Declaration
+
 Imagine a catalog application, with products/services defined as different hashes in the Redis database, where each hash contains the properties of each product, like 
 name, url, stock, description, picture url, etc... Also you have different zsets containing the keys of all products sorted by a specific properties or just grouped by categories. 
 Since there may be a big amount of products, pagination is needed to avoid blowing up the server response with too much data. 
@@ -117,6 +117,7 @@ each key (usually) one by one.
 
 This can be expedited and simplified **with server-side scripting**. For example, you can use a procedure to get the list of products directly, without extra round trips:
 
+##### Declaration
 ```
 proc ZPaginate(zset, page, itemsPerPage)
 	
