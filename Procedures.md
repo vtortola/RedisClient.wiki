@@ -1,5 +1,6 @@
  * [Overview](#overview).
   * [Why procedures?](#why--procedures).
+  * [Simple procedure example](#simple-procedure-example).
  * [Declaration](#declaration).
   * [Parameter cardinality](#parameter-cardinality).
   * [Keys](#keys).
@@ -26,6 +27,48 @@ When working with LUA in Redis, you get the parameters through the `KEYS` and `A
  * [**Array parameters of arbitrary length**](//github.com/vtortola/RedisClient/wiki/Procedures#parameter-cardinality) are supported, being the length of those arrays defined at parameter value binding time.
  * Procedures in RedisClient use the same [parameter binding](//github.com/vtortola/RedisClient/wiki/Parameter-binding) capabilities than for regular Redis commands.
  * Procedure results can be [inspected](//github.com/vtortola/RedisClient/wiki/Getting-results) as any other Redis command.
+
+### Simple procedure example
+Imagine a catalog application, with products/services defined as different hashes in the Redis database, where each hash contains the properties of each product, like 
+name, url, stock, description, picture url, etc... Also you have different zsets containing the keys of all products sorted by a specific properties or just grouped by categories. 
+Since there may be a big amount of products, pagination is needed to avoid blowing up the server response with too much data. 
+
+How is this pagination achieved **without server side scripting**? First querying the zset with the desired range to obtain the list of hash keys that need to be retrieved, and then retrieving
+each key (usually) one by one. 
+
+This can be expedited and simplified **with server-side scripting**. For example, you can use a procedure to get the list of products directly, without extra round trips:
+
+```
+proc ZPaginate(zset, page, itemsPerPage)
+	
+	local start  = page * itemsPerPage
+	local stop = start + itemsPerPage - 1
+	local items = redis.call('ZREVRANGE', zset, start, stop)
+
+	local result = {}
+
+	for index, key in ipairs(items) do
+	    result[index] = redis.call('HGETALL', key)
+	end
+
+	return result
+endproc
+```   
+
+Using the templated string syntax you can invoke this procedure easily:
+```cs
+// Execute procedure
+var result = channel.Execute("ZPaginate @key @page @items", 
+                              new { key = "products:bydate",  page=3, items=10 });
+
+// Expand result of the first line as a collection of results
+var hashes = result[0].AsResults();
+
+// Bind each hash to an object
+// Where <Product> is a class with properties that match the hash keys.
+var products = hashes.Select(h => h.AsObjectCollation<Product>()).ToArray();
+```
+
 
 ### Declaration
 Rather than just providing the LUA code, they need to be wrapped in what is called a procedure:
